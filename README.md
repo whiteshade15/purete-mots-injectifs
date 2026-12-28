@@ -60,8 +60,16 @@ of length k, and I_n^{σ(q,r)} is not pure for n > 14 (q−1)(r−1).
 (length 14 by `pur.py`, length 15 by `full.py`, a second encoding; both use the solver CaDiCaL), and
 none of length 16 for 215643 and 216534 (`full.py`). See `sat_results.txt` for exactly what was
 completed. An independent exhaustive program of the reviewer confirms this only up to length 10.
-Whether these 7 classes are extendable is open. So, for length 6: 9 classes of the 17 are extendable by
-Theorem 1, one (325614) is not, 7 are undecided.
+Two of them are settled by Theorem 5 below.
+
+**Theorem 5 (computer-assisted).** The patterns 236154 and 356214 are extendable. More precisely, for
+these σ, for every σ-avoiding π of length m ≥ 1 and every j, inserting j immediately to the left or right of one of its
+value-neighbours avoids σ.
+
+So, for length 6: 11 of the 17 classes are extendable (9 by Theorem 1, 2 by Theorem 5), one (325614) is
+not, and 5 are undecided: 215643, 216534, 236514, 256143, 265134. For these five the method of Theorem 5
+fails (blocking configurations with 11 or 12 letters exist, also when the two end gaps are added to the four
+neighbour gaps), so a proof would need other insertions.
 
 ## Proofs
 
@@ -121,6 +129,21 @@ side of j⁺ as their letters lie with respect to j in either insertion. By (ii)
 occurrence of σ⁺ unless {e₁, e₂} = {j, u}, i.e. (j, u) plays (a, a+1), which forces j < u; and O_R
 lifts unless (u, j) plays (a, a+1), which forces u < j. Both cannot happen. ∎
 
+*Proof of Theorem 5.* Call (π, j) *blocked* if π has at least one letter, avoids σ, and each of the (at most four) insertions of j
+immediately left or right of a value-neighbour of j contains σ. Suppose a blocked pair exists. By the
+Observation, each such insertion has an occurrence using j, the neighbour x, and 4 other letters.
+Let ρ be π restricted to the neighbours and these at most 16 letters (at most 18 letters). Then ρ avoids
+σ, the neighbours of j are the same, and since j is adjacent to x the same occurrences appear after
+inserting j next to x in ρ: (ρ, j) is blocked. Padding: if j has a neighbour above it, add a new largest
+letter in front of ρ; otherwise add a new smallest letter in front. Since σ starts neither with 6 nor
+with 1 the new letter is in no occurrence of σ, the neighbours of j are unchanged, and the pair stays
+blocked. So a blocked pair with exactly 18 letters exists, for some number t ∈ {0, …, 18} of letters
+below j. `python3 strat.py SIGMA 18` encodes the existence of such a pair as a SAT instance for each t
+(variables: relative positions of the 18 values); for σ = 236154 and σ = 356214 all 19 instances are
+unsatisfiable (`strat18.out`, about 4 minutes each pattern, solver CaDiCaL). A separate reviewer
+reproduced all 38 results with his own encoding and the solvers Glucose4 and MapleChrono, and found no
+blocked pair by exhaustive search up to 11 letters. ∎
+
 *Proof of Corollary 3.* 325614 has the single consecutive ascent 56, so σ(2, r) = 325614↑r is
 non-extendable by Theorem 2 with a witness of length 14(r−1). Its only consecutive descent is 32
 (the run is increasing, and r+4 is followed by 1, and 1 by 4), so the descent version of Theorem 2
@@ -136,9 +159,8 @@ applies and gives σ(q, r) with a witness of length 14(r−1)(q−1). ∎
   if σ has no witness of length exactly m. A witness of length m gives one of length m+1 (put a new
   largest letter first when σ does not start with its largest entry), so `UNSAT` at m excludes all lengths ≤ m.
 - `python3 full.py SIGMA m` does the same with a different encoding, one run per value of j (faster).
-- `strat.py SIGMA m` searches for a σ-avoiding π where the four insertions next to the two
-  value-neighbours all fail (exploration only; such π exist for 215643 at m = 12, so Theorem 1's method
-  alone cannot settle that pattern).
+- `strat.py SIGMA m` searches for blocked pairs with m letters (Theorem 5); output for m = 18 in
+  `strat18.out`.
 - `sat_results.txt`: the runs completed for Computation 4.
 
 ## Caveats
@@ -147,7 +169,8 @@ applies and gives σ(q, r) with a witness of length 14(r−1)(q−1). ∎
   as shipped: q, r ≤ 3; a separate reviewer's program checked the witnesses up to q + r = 7 and Theorem 1
   exhaustively up to length 10 for the covered patterns of length 5 and 6).
 - Computation 4 is the weakest part: SAT results without proof certificates, one solver.
-- The 7 undecided classes of length 6 are neither proved extendable nor refuted.
+- The 5 undecided classes of length 6 are neither proved extendable nor refuted.
+- Theorem 5 depends on SAT unsatisfiability results (no proof certificate kept).
 - EHH and Elizalde's note were read (EHH: Sections 6 and 12 in full). No follow-up paper was found on
   arXiv (search "injective words", 28 Dec 2026); this is not a proof of novelty. Elizalde's note is
   four days old.
