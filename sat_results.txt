@@ -1,0 +1,26 @@
+# pur.py (first encoding, all j at once): SIGMA m result
+215643 14 UNSAT
+215643 15 UNSAT
+216534 14 UNSAT
+216534 15 UNSAT
+236154 14 UNSAT
+236514 14 UNSAT
+256143 14 UNSAT
+265134 14 UNSAT
+356214 14 UNSAT
+
+# full.py (second encoding, one run per j): number of values of j proved UNSAT out of m+1, and SAT hits
+215643 m=15 UNSAT for j=1..16 of 16; witnesses found: 0
+215643 m=16 UNSAT for j=1..17 of 17; witnesses found: 0
+216534 m=15 UNSAT for j=1..16 of 16; witnesses found: 0
+216534 m=16 UNSAT for j=1..17 of 17; witnesses found: 0
+236154 m=15 UNSAT for j=1..16 of 16; witnesses found: 0
+236154 m=16 UNSAT for j=1..6 of 17; witnesses found: 0
+236514 m=15 UNSAT for j=1..16 of 16; witnesses found: 0
+236514 m=16 UNSAT for j=1..9 of 17; witnesses found: 0
+256143 m=15 UNSAT for j=1..16 of 16; witnesses found: 0
+256143 m=16 UNSAT for j=1..9 of 17; witnesses found: 0
+265134 m=15 UNSAT for j=1..16 of 16; witnesses found: 0
+265134 m=16 UNSAT for j=1..8 of 17; witnesses found: 0
+356214 m=15 UNSAT for j=1..16 of 16; witnesses found: 0
+356214 m=16 UNSAT for j=1..6 of 17; witnesses found: 0

@@ -1,0 +1,5 @@
+q=2 r=2 sigma=325614  letters=14  j=10  non-extendable: True
+q=2 r=3 sigma=3256714  letters=28  j=19  non-extendable: True
+q=3 r=2 sigma=4326715  letters=28  j=19  non-extendable: True
+q=3 r=3 sigma=43267815  letters=56  j=37  non-extendable: True
+ALL OK
