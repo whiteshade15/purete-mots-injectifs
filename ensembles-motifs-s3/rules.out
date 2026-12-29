@@ -1,0 +1,7 @@
+{123,132} R1 pairs tested: 10241 first failure: None
+{132,231} R2 pairs tested: 10241 first failure: None
+{123,132,231} R2 pairs tested: 441 first failure: None
+{132,312} R3 pairs tested: 10241 first failure: None
+{132,213,231} R5 pairs tested: 441 first failure: None
+{132,213,231,312} R6 pairs tested: 129 first failure: None
+ALL OK

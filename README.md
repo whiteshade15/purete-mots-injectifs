@@ -2,6 +2,8 @@
 
 Cyrus White (whiteshade15), with AI assistance (Claude). 28 December 2026. Not peer reviewed.
 
+See also: [`ensembles-motifs-s3/`](ensembles-motifs-s3/README.md), the classification for sets of patterns of length 3 (EHH Question 12.4).
+
 ## Setting
 
 For a pattern σ ∈ S_k, Elizalde, Hanlon and Hersh (arXiv:2610.07303, "EHH") study the complex I_n^σ of
